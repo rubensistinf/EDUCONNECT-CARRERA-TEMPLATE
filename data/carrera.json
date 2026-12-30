@@ -1,0 +1,467 @@
+{
+  "academia": {
+    "nombre": "EduConnectRubén",
+    "nombreCompleto": "Academia Educativa «EduConnectRubén»",
+    "autor": "Prof. Rubén Condori Lazo",
+    "pais": "Bolivia",
+    "edicion": "Edición Oficial 2026–2027",
+    "estandar": "v22.2",
+    "portalUrl": "https://github.com/rubensistinf/EDUCONNECTRUBEN-PORTAL",
+    "promptsAppUrl": "https://github.com/rubensistinf/PROMPTS-NOTEBOOK-LM"
+  },
+  "carrera": {
+    "numero": "02",
+    "codigo": "SIS",
+    "nombre": "Sistemas Informáticos, Bases de Datos y Nube",
+    "emoji": "🖥️",
+    "enfoque": "Hardware/SO, bases de datos SQL, análisis de sistemas, software de inventario/ventas (POS), redes empresariales y nube.",
+    "salida": "Soporte de sistemas, implementación de control de caja/stock para tiendas y soporte TI.",
+    "nota": "Respaldos periódicos, protección de contraseñas y privacidad de clientes.",
+    "completados": 20,
+    "totalModulos": 20,
+    "driveUrl": "https://drive.google.com/drive/folders/10GuadCJ1GGSzFYCXjf9_LssGuUXovML_",
+    "mallaPdf": "https://drive.google.com/file/d/192Vt7Nhn17cMhP1DU1Uaeco1tETbHR3a/view",
+    "mallaDoc": "https://docs.google.com/document/d/1MXZ4akY0rHfrjG-4MWdlD5dTVTNm1MEDioub_939HXg/edit",
+    "area": {
+      "id": "A",
+      "titulo": "Área A",
+      "nombre": "Tecnología y Sistemas",
+      "color": "#1A56C4",
+      "dark": "#0F357D",
+      "soft": "rgba(26, 86, 196, 0.14)",
+      "border": "rgba(96, 165, 250, 0.42)",
+      "glow": "#60A5FA",
+      "emoji": "💻"
+    }
+  },
+  "semestres": [
+    {
+      "numero": 1,
+      "titulo": "Semestre 1 — Nivel Técnico Básico",
+      "driveUrl": "https://drive.google.com/drive/folders/1eOjEzpb11tlsRXOanrTIK3ALkyAcw8TW",
+      "modulos": [
+        {
+          "numero": 1,
+          "localNum": 1,
+          "semestre": 1,
+          "titulo": "Fundamentos de Sistemas",
+          "label": "Módulo 1: Fundamentos de Sistemas",
+          "colorNombre": "Rojo",
+          "colorHex": "#C62828",
+          "colorSoft": "rgba(198,40,40,0.16)",
+          "colorBorder": "rgba(248,113,113,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1i5N2-8GwMgoKAa5GYBvJFWzntOOJlu86",
+          "temas": [
+            "SIS-S1-M1-T1: Qué es un Sistema Informático (EPS)",
+            "SIS-S1-M1-T2: Hardware, Software y Periféricos Clave",
+            "SIS-S1-M1-T3: Archivos, Carpetas y Almacenamiento",
+            "SIS-S1-M1-T4: Uso Seguro, Ergonomía y Diagnóstico"
+          ]
+        },
+        {
+          "numero": 2,
+          "localNum": 2,
+          "semestre": 1,
+          "titulo": "Sistemas Operativos",
+          "label": "Módulo 2: Sistemas Operativos",
+          "colorNombre": "Amarillo",
+          "colorHex": "#B7790A",
+          "colorSoft": "rgba(183,121,10,0.16)",
+          "colorBorder": "rgba(251,191,36,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1ZXr61gW6worfgh-wNSnNmSbrBZNjpYka",
+          "temas": [
+            "SIS-S1-M2-T1: Windows y Linux: Interfaz y Control",
+            "SIS-S1-M2-T2: Usuarios, Permisos y Configuración",
+            "SIS-S1-M2-T3: Instalación Limpia y Controladores",
+            "SIS-S1-M2-T4: Mantenimiento Preventivo y Respaldo"
+          ]
+        },
+        {
+          "numero": 3,
+          "localNum": 3,
+          "semestre": 1,
+          "titulo": "Ofimática Profesional",
+          "label": "Módulo 3: Ofimática Profesional",
+          "colorNombre": "Verde",
+          "colorHex": "#1E8449",
+          "colorSoft": "rgba(30,132,73,0.16)",
+          "colorBorder": "rgba(74,222,128,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1swnd4K4nDtuOPunIow9uxjHKcOCE1Gdx",
+          "temas": [
+            "SIS-S1-M3-T1: Documentos Formales y Estilos (Word/Docs)",
+            "SIS-S1-M3-T2: Hojas de Cálculo Básicas y Fórmulas",
+            "SIS-S1-M3-T3: Presentaciones Claras y Exportación PDF",
+            "SIS-S1-M3-T4: Paquete de Oficina para Trabajo Real"
+          ]
+        },
+        {
+          "numero": 4,
+          "localNum": 4,
+          "semestre": 1,
+          "titulo": "Redes e Internet",
+          "label": "Módulo 4: Redes e Internet",
+          "colorNombre": "Azul",
+          "colorHex": "#1A56C4",
+          "colorSoft": "rgba(26,86,196,0.16)",
+          "colorBorder": "rgba(96,165,250,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1Y-iRwD2SJICNBuUE7l05VET2Xkqj1dkd",
+          "temas": [
+            "SIS-S1-M4-T1: Cómo Funciona una Red (IP, Router y WiFi)",
+            "SIS-S1-M4-T2: Cableado Básico y Recursos Compartidos",
+            "SIS-S1-M4-T3: Correo, Nube y Trabajo Colaborativo",
+            "SIS-S1-M4-T4: Navegación Segura y Detección de Fraudes"
+          ]
+        },
+        {
+          "numero": 5,
+          "localNum": 5,
+          "semestre": 1,
+          "titulo": "Lógica e Integrador",
+          "label": "Módulo 5: Lógica e Integrador",
+          "colorNombre": "Violeta",
+          "colorHex": "#6D28D9",
+          "colorSoft": "rgba(109,40,217,0.16)",
+          "colorBorder": "rgba(192,132,252,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1hXHwKML6sPP0CpvI2CYynJ6UEyQIIfRF",
+          "temas": [
+            "SIS-S1-M5-T1: Pensamiento Lógico y Diagramas de Flujo",
+            "SIS-S1-M5-T2: Datos, Tablas y Reglas de Negocio",
+            "SIS-S1-M5-T3: Documentar una Solución Informática",
+            "SIS-S1-M5-T4: Proyecto Integrador Básico (100 pts)"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Semestre 2 — Nivel Técnico Auxiliar",
+      "driveUrl": "https://drive.google.com/drive/folders/1y13RDc9ztNBvWaFQkNVJnuLwueC6xi8U",
+      "modulos": [
+        {
+          "numero": 6,
+          "localNum": 1,
+          "semestre": 2,
+          "titulo": "Hojas de Cálculo Pro",
+          "label": "Módulo 6: Hojas de Cálculo Pro",
+          "colorNombre": "Rojo",
+          "colorHex": "#C62828",
+          "colorSoft": "rgba(198,40,40,0.16)",
+          "colorBorder": "rgba(248,113,113,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1THKZFBTAqlis9KPCCbYD-UhMoBKe5b3E",
+          "temas": [
+            "SIS-S2-M1-T1: Limpieza y Validación de Datos Reales",
+            "SIS-S2-M1-T2: Funciones Lógicas, Búsqueda y Texto",
+            "SIS-S2-M1-T3: Tablas Dinámicas y Gráficos Claros",
+            "SIS-S2-M1-T4: Plantilla de Control para Pymes"
+          ]
+        },
+        {
+          "numero": 7,
+          "localNum": 2,
+          "semestre": 2,
+          "titulo": "Modelado de Datos",
+          "label": "Módulo 7: Modelado de Datos",
+          "colorNombre": "Amarillo",
+          "colorHex": "#B7790A",
+          "colorSoft": "rgba(183,121,10,0.16)",
+          "colorBorder": "rgba(251,191,36,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1XIMYG8W56Deo0msY6iEhytX9yn2Du1zS",
+          "temas": [
+            "SIS-S2-M2-T1: Entidades, Atributos y Relaciones",
+            "SIS-S2-M2-T2: Diagrama Entidad-Relación (DER)",
+            "SIS-S2-M2-T3: Normalización Práctica (1FN a 3FN)",
+            "SIS-S2-M2-T4: Caso Real: Tienda, Colegio o Clínica"
+          ]
+        },
+        {
+          "numero": 8,
+          "localNum": 3,
+          "semestre": 2,
+          "titulo": "Bases de Datos y SQL",
+          "label": "Módulo 8: Bases de Datos y SQL",
+          "colorNombre": "Verde",
+          "colorHex": "#1E8449",
+          "colorSoft": "rgba(30,132,73,0.16)",
+          "colorBorder": "rgba(74,222,128,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1Z2pNE3YLYmSDTXnI2kPQL0LF1uGxxMGy",
+          "temas": [
+            "SIS-S2-M3-T1: Tablas, Claves Primarias y Foráneas",
+            "SIS-S2-M3-T2: Consultas SELECT, Filtros y Orden",
+            "SIS-S2-M3-T3: Relaciones (JOIN), Totales y Vistas",
+            "SIS-S2-M3-T4: Insertar, Actualizar y Respaldar Datos"
+          ]
+        },
+        {
+          "numero": 9,
+          "localNum": 4,
+          "semestre": 2,
+          "titulo": "Sistemas de Control",
+          "label": "Módulo 9: Sistemas de Control",
+          "colorNombre": "Azul",
+          "colorHex": "#1A56C4",
+          "colorSoft": "rgba(26,86,196,0.16)",
+          "colorBorder": "rgba(96,165,250,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1yLc-vAlA8L3wAMVzH4Npt9TxUFgc8Fpq",
+          "temas": [
+            "SIS-S2-M4-T1: Control de Inventarios y Kardex",
+            "SIS-S2-M4-T2: Registro de Ventas, Caja y Recibos",
+            "SIS-S2-M4-T3: Gestión de Clientes, Pedidos y Créditos",
+            "SIS-S2-M4-T4: Integración de Formularios y Reportes"
+          ]
+        },
+        {
+          "numero": 10,
+          "localNum": 5,
+          "semestre": 2,
+          "titulo": "Soporte y Proyecto",
+          "label": "Módulo 10: Soporte y Proyecto",
+          "colorNombre": "Violeta",
+          "colorHex": "#6D28D9",
+          "colorSoft": "rgba(109,40,217,0.16)",
+          "colorBorder": "rgba(192,132,252,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1CJCWv4EmoBO6WSVlKsW3auktoytxYXQd",
+          "temas": [
+            "SIS-S2-M5-T1: Atención al Usuario y Bitácora Técnica",
+            "SIS-S2-M5-T2: Resolución Metódica de Fallas Comunes",
+            "SIS-S2-M5-T3: Manual de Usuario Claro y Visual",
+            "SIS-S2-M5-T4: Proyecto Integrador Auxiliar (100 pts)"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Semestre 3 — Nivel Técnico Medio I",
+      "driveUrl": "https://drive.google.com/drive/folders/1NKhtiLBsnYERqVEj1iLcNOvhvUgo1AkZ",
+      "modulos": [
+        {
+          "numero": 11,
+          "localNum": 1,
+          "semestre": 3,
+          "titulo": "Análisis de Sistemas",
+          "label": "Módulo 11: Análisis de Sistemas",
+          "colorNombre": "Rojo",
+          "colorHex": "#C62828",
+          "colorSoft": "rgba(198,40,40,0.16)",
+          "colorBorder": "rgba(248,113,113,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1CU0RGTqAeLmjhQTTM4bTSyR86C093XbV",
+          "temas": [
+            "SIS-S3-M1-T1: Levantamiento de Requerimientos Reales",
+            "SIS-S3-M1-T2: Flujos de Proceso (BPMN / Casos de Uso)",
+            "SIS-S3-M1-T3: Prototipo de Pantallas y Reportes",
+            "SIS-S3-M1-T4: Especificación Técnica de un Sistema"
+          ]
+        },
+        {
+          "numero": 12,
+          "localNum": 2,
+          "semestre": 3,
+          "titulo": "Sistemas POS y Ventas",
+          "label": "Módulo 12: Sistemas POS y Ventas",
+          "colorNombre": "Amarillo",
+          "colorHex": "#B7790A",
+          "colorSoft": "rgba(183,121,10,0.16)",
+          "colorBorder": "rgba(251,191,36,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1ue35qtQIoPM23cd9mpEbduxcYcNEwWEs",
+          "temas": [
+            "SIS-S3-M2-T1: Arquitectura de un Sistema Punto de Venta",
+            "SIS-S3-M2-T2: Catálogo, Código de Barras y Precios",
+            "SIS-S3-M2-T3: Caja, Arqueo, Devoluciones y Tickets",
+            "SIS-S3-M2-T4: Implementación POS para Tienda Real"
+          ]
+        },
+        {
+          "numero": 13,
+          "localNum": 3,
+          "semestre": 3,
+          "titulo": "Redes Empresariales",
+          "label": "Módulo 13: Redes Empresariales",
+          "colorNombre": "Verde",
+          "colorHex": "#1E8449",
+          "colorSoft": "rgba(30,132,73,0.16)",
+          "colorBorder": "rgba(74,222,128,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1lAxIOuxYpQc6zrffWMYSOW36HEKTUNgH",
+          "temas": [
+            "SIS-S3-M3-T1: Direccionamiento IP, Subredes y DHCP",
+            "SIS-S3-M3-T2: Carpetas Compartidas, Impresión y NAS",
+            "SIS-S3-M3-T3: Servidores Locales y Acceso Remoto",
+            "SIS-S3-M3-T4: Documentación y Mapa de Red Física"
+          ]
+        },
+        {
+          "numero": 14,
+          "localNum": 4,
+          "semestre": 3,
+          "titulo": "Seguridad Informática",
+          "label": "Módulo 14: Seguridad Informática",
+          "colorNombre": "Azul",
+          "colorHex": "#1A56C4",
+          "colorSoft": "rgba(26,86,196,0.16)",
+          "colorBorder": "rgba(96,165,250,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1xJFdW2kxvh0p3dtQI7_6ZhwqbOaD3gD_",
+          "temas": [
+            "SIS-S3-M4-T1: Amenazas Reales: Malware y Phishing",
+            "SIS-S3-M4-T2: Contraseñas, 2FA, Cifrado y Permisos",
+            "SIS-S3-M4-T3: Firewall Básico y Actualizaciones",
+            "SIS-S3-M4-T4: Política de Seguridad para Pymes"
+          ]
+        },
+        {
+          "numero": 15,
+          "localNum": 5,
+          "semestre": 3,
+          "titulo": "Proyecto de Sistemas",
+          "label": "Módulo 15: Proyecto de Sistemas",
+          "colorNombre": "Violeta",
+          "colorHex": "#6D28D9",
+          "colorSoft": "rgba(109,40,217,0.16)",
+          "colorBorder": "rgba(192,132,252,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1X-I96F_Ko3OTISbdFExrcaB7RxvZvAdO",
+          "temas": [
+            "SIS-S3-M5-T1: Planificación de Alcance y Cronograma",
+            "SIS-S3-M5-T2: Pruebas Funcionales y Control de Errores",
+            "SIS-S3-M5-T3: Migración de Datos y Capacitación",
+            "SIS-S3-M5-T4: Proyecto Integrador Medio I (100 pts)"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "Semestre 4 — Nivel Técnico Medio II",
+      "driveUrl": "https://drive.google.com/drive/folders/1ikATnxl6vyZYhLCpWlomVunYl4IAjNVp",
+      "modulos": [
+        {
+          "numero": 16,
+          "localNum": 1,
+          "semestre": 4,
+          "titulo": "Nube y Virtualización",
+          "label": "Módulo 16: Nube y Virtualización",
+          "colorNombre": "Rojo",
+          "colorHex": "#C62828",
+          "colorSoft": "rgba(198,40,40,0.16)",
+          "colorBorder": "rgba(248,113,113,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1F6viKWE2aYnlziafQH-p6vQtIiUTFaea",
+          "temas": [
+            "SIS-S4-M1-T1: Máquinas Virtuales (VirtualBox / Linux)",
+            "SIS-S4-M1-T2: Servicios en la Nube y Almacenamiento",
+            "SIS-S4-M1-T3: Correo Corporativo y Espacios de Equipo",
+            "SIS-S4-M1-T4: Despliegue de Sistema en Entorno Seguro"
+          ]
+        },
+        {
+          "numero": 17,
+          "localNum": 2,
+          "semestre": 4,
+          "titulo": "Reportes y Tableros",
+          "label": "Módulo 17: Reportes y Tableros",
+          "colorNombre": "Amarillo",
+          "colorHex": "#B7790A",
+          "colorSoft": "rgba(183,121,10,0.16)",
+          "colorBorder": "rgba(251,191,36,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/19KzQPVrnCiFmHqv9IBi8J2dEbCf31wJV",
+          "temas": [
+            "SIS-S4-M2-T1: Indicadores Clave (KPIs) para Negocios",
+            "SIS-S4-M2-T2: SQL Analítico y Consultas de Resumen",
+            "SIS-S4-M2-T3: Tableros Dinámicos (Sheets / Looker)",
+            "SIS-S4-M2-T4: Informe Gerencial Listo para Decidir"
+          ]
+        },
+        {
+          "numero": 18,
+          "localNum": 3,
+          "semestre": 4,
+          "titulo": "Administración TI",
+          "label": "Módulo 18: Administración TI",
+          "colorNombre": "Verde",
+          "colorHex": "#1E8449",
+          "colorSoft": "rgba(30,132,73,0.16)",
+          "colorBorder": "rgba(74,222,128,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1UusjQlWDcnFKrGnD10n4p6cbIn-BuKn4",
+          "temas": [
+            "SIS-S4-M3-T1: Inventario de Equipos y Licencias",
+            "SIS-S4-M3-T2: Mesa de Ayuda, Tickets y Acuerdos (SLA)",
+            "SIS-S4-M3-T3: Gestión de Proveedores y Costos en Bs.",
+            "SIS-S4-M3-T4: Plan Anual de Tecnología para Pymes"
+          ]
+        },
+        {
+          "numero": 19,
+          "localNum": 4,
+          "semestre": 4,
+          "titulo": "Auditoría y Respaldos",
+          "label": "Módulo 19: Auditoría y Respaldos",
+          "colorNombre": "Azul",
+          "colorHex": "#1A56C4",
+          "colorSoft": "rgba(26,86,196,0.16)",
+          "colorBorder": "rgba(96,165,250,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos) + Muestra 01 - Perfil A (14hR9__iUotrjRkACfGE63nu39eOvw6RE)",
+          "driveUrl": "https://drive.google.com/drive/folders/1jryKwI1fv-cToW7nr6hfSUMLImf1xW0h",
+          "temas": [
+            "SIS-S4-M4-T1: Estrategia de Respaldos 3-2-1",
+            "SIS-S4-M4-T2: Recuperación ante Desastres y Pruebas",
+            "SIS-S4-M4-T3: Auditoría de Accesos y Trazabilidad",
+            "SIS-S4-M4-T4: Ética, Normativa y Protección de Datos"
+          ]
+        },
+        {
+          "numero": 20,
+          "localNum": 5,
+          "semestre": 4,
+          "titulo": "Defensa de Egreso",
+          "label": "Módulo 20: Defensa de Egreso",
+          "colorNombre": "Violeta",
+          "colorHex": "#6D28D9",
+          "colorSoft": "rgba(109,40,217,0.16)",
+          "colorBorder": "rgba(192,132,252,0.45)",
+          "estado": "COMPLETADO",
+          "notas": "02 - [SIS] (20/20 completos · 280 archivos)",
+          "driveUrl": "https://drive.google.com/drive/folders/1O6NRC7046CzGcpG0yVcu__Ky-V61vQrQ",
+          "temas": [
+            "SIS-S4-M5-T1: Diagnóstico y Propuesta Comercial (Bs.)",
+            "SIS-S4-M5-T2: Portafolio Técnico y Casos Reales",
+            "SIS-S4-M5-T3: Traspaso, Garantía y Soporte al Cliente",
+            "SIS-S4-M5-T4: Proyecto Final y Defensa (100 pts)"
+          ]
+        }
+      ]
+    }
+  ]
+}

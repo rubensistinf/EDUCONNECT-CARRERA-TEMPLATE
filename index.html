@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrera Oficial — Academia Educativa «EduConnectRubén»</title>
+  <meta name="description" content="Aula oficial de carrera: Acceso Libre, Solo Estudiantes y Explicación Multimedia — Academia Educativa EduConnectRubén.">
+  <meta property="og:image" content="images/og-preview.png">
+  <link rel="manifest" href="instalar/manifest.json">
+  <meta name="theme-color" content="#1A56C4">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="instalar/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Escudo EduConnectRubén" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">EduConnect<span>Rubén</span></span>
+          <span class="brand-sub"><span data-carrera-numero>02</span> · <span data-carrera-codigo>SIS</span> · Carrera Oficial</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación de carrera">
+        <a href="index.html" class="nav-pill active">🏠 Inicio</a>
+        <a href="public.html" class="nav-pill">📘 Acceso Libre</a>
+        <a href="tercer_grupo.html" class="nav-pill">🎬 Multimedia</a>
+        <a href="login.html" class="nav-pill">🎓 Aula Virtual</a>
+        <a href="#" data-portal-link class="nav-pill portal">← Volver al Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-card">
+      <div>
+        <span class="badge badge-area" data-area-label>💻 Área A · Tecnología y Sistemas</span>
+        <h1><span data-carrera-emoji>🖥️</span> <span data-carrera-nombre>Sistemas Informáticos, Bases de Datos y Nube</span></h1>
+        <p class="lead" id="hero-enfoque">Formación técnica gratuita desde cero hasta Nivel Técnico Medio II, organizada en 4 semestres, 20 módulos y 80 temas prácticos con libros v22.2 y aula virtual.</p>
+        <div class="hero-actions">
+          <a href="public.html" class="btn btn-primary">📘 Acceso Libre (Temas y Drive)</a>
+          <a href="login.html" class="btn btn-gold">🎓 Solo Estudiantes / Docente</a>
+          <a href="tercer_grupo.html" class="btn btn-ghost">🎬 Explicación Multimedia</a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <img src="images/logo.png" alt="Escudo Oficial" class="hero-shield">
+        <div class="hero-stats">
+          <div class="stat-mini"><strong>4</strong><span>Semestres</span></div>
+          <div class="stat-mini"><strong>20</strong><span>Módulos</span></div>
+          <div class="stat-mini"><strong id="hero-comp">0/20</strong><span>Libros v22</span></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" id="hero-progress" style="width:0%"></div></div>
+        </div>
+        <a href="#" data-malla-link target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="width:100%">📄 Ver Malla Curricular Oficial (PDF)</a>
+      </aside>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>Elige tu forma de ingreso</h2>
+        <p>Los 3 accesos oficiales de la Academia Educativa «EduConnectRubén».</p>
+      </div>
+    </div>
+
+    <section class="access-grid">
+      <a href="public.html" class="access-card">
+        <div class="access-icon">📘</div>
+        <span class="badge badge-ok" style="align-self:flex-start">Sin contraseña</span>
+        <h3>Acceso Libre</h3>
+        <p>Explora los 4 semestres, 20 módulos y 80 temas. Descarga materiales, mallas y accede directo a Google Drive.</p>
+        <span class="btn btn-primary btn-sm" style="align-self:flex-start">Abrir Temario →</span>
+      </a>
+
+      <a href="login.html" class="access-card">
+        <div class="access-icon">🎓</div>
+        <span class="badge badge-gold" style="align-self:flex-start">Estudiantes · Docentes · Admin</span>
+        <h3>Solo Estudiantes</h3>
+        <p>Ingresa al aula virtual segura (Netlify + Neon Postgres) para enviar tareas, ver tus notas, grupos y avisos.</p>
+        <span class="btn btn-gold btn-sm" style="align-self:flex-start">Iniciar Sesión →</span>
+      </a>
+
+      <a href="tercer_grupo.html" class="access-card">
+        <div class="access-icon">🎬</div>
+        <span class="badge badge-area" style="align-self:flex-start">Audio · Video · Guías</span>
+        <h3>Explicación Multimedia</h3>
+        <p>Accede a explicaciones en video, audio de 20–30 min, diapositivas y prompts oficiales de NotebookLM por módulo.</p>
+        <span class="btn btn-ghost btn-sm" style="align-self:flex-start">Ver Multimedia →</span>
+      </a>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>Información de la carrera</h2>
+        <p>Perfil de salida y nota institucional.</p>
+      </div>
+    </div>
+
+    <section class="info-grid">
+      <div class="card">
+        <h3>💼 Salida laboral y emprendimiento</h3>
+        <p id="info-salida" style="color:#cbd5e1;margin-top:.45rem;font-size:.92rem"></p>
+      </div>
+      <div class="card">
+        <h3>📌 Nota institucional</h3>
+        <p id="info-nota" style="color:#cbd5e1;margin-top:.45rem;font-size:.92rem"></p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem">
+          <a href="#" data-drive-link target="_blank" rel="noopener" class="btn btn-ghost btn-sm">📂 Carpeta en Google Drive</a>
+          <a href="#" data-prompts-link target="_blank" rel="noopener" class="btn btn-ghost btn-sm">🤖 App Prompts NotebookLM</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026–2027 <strong>Academia Educativa «EduConnectRubén»</strong> · Prof. Rubén Condori Lazo · Bolivia</span>
+      <a href="#" data-portal-link>← Volver al Portal de las 16 Carreras</a>
+    </div>
+  </footer>
+
+  <script src="js/carrera-ui.js"></script>
+  <script>
+    (async () => {
+      const { loadCarrera, registerSW } = window.CarreraUI;
+      registerSW();
+      const data = await loadCarrera(false);
+      document.title = `${data.carrera.nombre} — EduConnectRubén`;
+      document.getElementById('hero-enfoque').textContent = data.carrera.enfoque;
+      document.getElementById('info-salida').textContent = data.carrera.salida;
+      document.getElementById('info-nota').textContent = data.carrera.nota;
+      const mods = data.semestres.flatMap(s => s.modulos);
+      const comp = mods.filter(m => String(m.estado).toUpperCase() === 'COMPLETADO').length;
+      const pct = Math.round((comp / (mods.length || 20)) * 100);
+      document.getElementById('hero-comp').textContent = `${comp}/${mods.length}`;
+      document.getElementById('hero-progress').style.width = `${pct}%`;
+    })();
+  </script>
+</body>
+</html>

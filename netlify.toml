@@ -1,0 +1,87 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["data/**"]
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/setup"
+  to = "/.netlify/functions/setup"
+  status = 200
+
+[[redirects]]
+  from = "/api/resumen"
+  to = "/.netlify/functions/resumen"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/*"
+  to = "/.netlify/functions/auth"
+  status = 200
+
+[[redirects]]
+  from = "/api/users/*"
+  to = "/.netlify/functions/users"
+  status = 200
+
+[[redirects]]
+  from = "/api/users"
+  to = "/.netlify/functions/users"
+  status = 200
+
+[[redirects]]
+  from = "/api/grupos/*"
+  to = "/.netlify/functions/grupos"
+  status = 200
+
+[[redirects]]
+  from = "/api/grupos"
+  to = "/.netlify/functions/grupos"
+  status = 200
+
+[[redirects]]
+  from = "/api/tareas/*"
+  to = "/.netlify/functions/tareas"
+  status = 200
+
+[[redirects]]
+  from = "/api/tareas"
+  to = "/.netlify/functions/tareas"
+  status = 200
+
+[[redirects]]
+  from = "/api/entregas/*"
+  to = "/.netlify/functions/entregas"
+  status = 200
+
+[[redirects]]
+  from = "/api/entregas"
+  to = "/.netlify/functions/entregas"
+  status = 200
+
+[[redirects]]
+  from = "/api/avisos/*"
+  to = "/.netlify/functions/avisos"
+  status = 200
+
+[[redirects]]
+  from = "/api/avisos"
+  to = "/.netlify/functions/avisos"
+  status = 200
+
+[[redirects]]
+  from = "/api/recursos/*"
+  to = "/.netlify/functions/recursos"
+  status = 200
+
+[[redirects]]
+  from = "/api/recursos"
+  to = "/.netlify/functions/recursos"
+  status = 200

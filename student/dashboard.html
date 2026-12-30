@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula Estudiante — EduConnectRubén</title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand">
+        <img src="../images/logo.png" alt="Escudo EduConnectRubén" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">Aula <span>Estudiante</span></span>
+          <span class="brand-sub"><span data-carrera-numero>02</span> · <span data-carrera-codigo>SIS</span> · <span id="user-badge">Cargando...</span></span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="../public.html" class="nav-pill">📘 Mis Libros</a>
+        <a href="../tercer_grupo.html" class="nav-pill">🎬 Multimedia</a>
+        <a href="#" data-portal-link class="nav-pill portal">← Portal</a>
+        <button type="button" class="nav-pill" onclick="API.logout(true)">🚪 Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="kpi-grid">
+      <div class="kpi-card"><strong id="k-tar">—</strong><span>Tareas asignadas</span></div>
+      <div class="kpi-card"><strong id="k-env">—</strong><span>Entregadas</span></div>
+      <div class="kpi-card"><strong id="k-cal">—</strong><span>Calificadas</span></div>
+      <div class="kpi-card"><strong id="k-pro">—</strong><span>Promedio</span></div>
+    </div>
+
+    <div class="dash-tabs">
+      <button type="button" class="dash-tab active" data-tab="tareas">📝 Mis Tareas</button>
+      <button type="button" class="dash-tab" data-tab="avisos">📢 Avisos</button>
+      <button type="button" class="dash-tab" data-tab="grupos">🏫 Mis Grupos</button>
+      <button type="button" class="dash-tab" data-tab="cuenta">🔒 Mi Clave</button>
+    </div>
+
+    <section class="dash-panel active" id="tab-tareas">
+      <div class="item-list" id="tareas-list"><div class="card empty-state">Cargando tareas...</div></div>
+    </section>
+
+    <section class="dash-panel" id="tab-avisos">
+      <div class="item-list" id="avisos-list"></div>
+    </section>
+
+    <section class="dash-panel" id="tab-grupos">
+      <div class="item-list" id="grupos-list"></div>
+    </section>
+
+    <section class="dash-panel" id="tab-cuenta">
+      <div class="card" style="max-width:500px">
+        <h3 style="margin-bottom:.85rem">🔒 Cambiar mi contraseña</h3>
+        <form id="form-pass">
+          <div class="form-group"><label>Contraseña actual</label><input type="password" class="form-control" name="currentPassword" required></div>
+          <div class="form-group"><label>Nueva contraseña (mín. 6)</label><input type="password" class="form-control" name="newPassword" minlength="6" required></div>
+          <button type="submit" class="btn btn-primary btn-sm">Guardar Contraseña</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/carrera-ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (async () => {
+      const { loadCarrera, esc, toast, fmtDate } = window.CarreraUI;
+      try { await loadCarrera(true); } catch {}
+      const me = await API.requireRole(['estudiante', 'administrador']);
+      if (!me) return;
+      document.getElementById('user-badge').textContent = me.nombre;
+
+      document.querySelectorAll('.dash-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dash-tab').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+        });
+      });
+
+      async function refreshAll() {
+        try {
+          const [r, t, av, g] = await Promise.all([
+            API.resumen(),
+            API.tareas.list(),
+            API.avisos.list(),
+            API.grupos.list()
+          ]);
+          document.getElementById('k-tar').textContent = r.tareasAsignadas ?? 0;
+          document.getElementById('k-env').textContent = r.enviadas ?? 0;
+          document.getElementById('k-cal').textContent = r.calificadas ?? 0;
+          document.getElementById('k-pro').textContent = r.promedio !== null && r.promedio !== undefined ? `${r.promedio}` : '—';
+
+          const tareas = t.tareas || [];
+          document.getElementById('tareas-list').innerHTML = tareas.length
+            ? tareas.map(tr => {
+                const badge = tr.entrega_nota !== null && tr.entrega_nota !== undefined
+                  ? `<span class="badge badge-ok">Nota: ${tr.entrega_nota}/100</span>`
+                  : (tr.entrega_id ? '<span class="badge badge-gold">✓ Entregada</span>' : '<span class="badge badge-warn">Pendiente</span>');
+                return `
+                  <div class="list-card">
+                    <div class="list-card-head">
+                      <div>
+                        <strong>${esc(tr.titulo)}</strong> <span class="badge badge-area">S${tr.semestre} · M${tr.modulo_num}</span> ${badge}
+                        <div style="font-size:.78rem;color:var(--muted)">Fecha límite: ${fmtDate(tr.fecha_limite)} ${tr.grupo_nombre ? `· ${esc(tr.grupo_nombre)}` : ''}</div>
+                        ${tr.descripcion ? `<p style="font-size:.85rem;color:#cbd5e1;margin-top:.35rem">${esc(tr.descripcion)}</p>` : ''}
+                        ${tr.enlace_recurso ? `<a href="${esc(tr.enlace_recurso)}" target="_blank" rel="noopener" style="font-size:.8rem;color:var(--gold)">📄 Ver material de apoyo ↗</a>` : ''}
+                        ${tr.entrega_retro ? `<div class="alert alert-ok" style="margin:.55rem 0 0"><strong>Docente:</strong> ${esc(tr.entrega_retro)}</div>` : ''}
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.55rem">
+                      <input type="url" id="url-${tr.id}" class="form-control" style="flex:1;min-width:200px" placeholder="Enlace de tu entrega (Drive / GitHub / YouTube)" value="${esc(tr.entrega_url || '')}">
+                      <input type="text" id="com-${tr.id}" class="form-control" style="flex:1;min-width:160px" placeholder="Comentario opcional" value="${esc(tr.entrega_comentario || '')}">
+                      <button type="button" class="btn btn-gold btn-sm" onclick="enviar(${tr.id})">${tr.entrega_id ? 'Actualizar' : 'Entregar'}</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            : '<div class="card empty-state">Aún no tienes tareas asignadas. ¡Mientras tanto puedes avanzar en Acceso Libre!</div>';
+
+          const avs = av.avisos || [];
+          document.getElementById('avisos-list').innerHTML = avs.length
+            ? avs.map(a => `<div class="list-card"><strong>${esc(a.titulo)}</strong><p style="font-size:.85rem;color:#cbd5e1">${esc(a.mensaje)}</p><small style="color:var(--muted)">${fmtDate(a.created_at)}</small></div>`).join('')
+            : '<div class="card empty-state">Sin avisos por el momento.</div>';
+
+          const gs = g.grupos || [];
+          document.getElementById('grupos-list').innerHTML = gs.length
+            ? gs.map(gr => `<div class="list-card"><strong>${esc(gr.nombre)}</strong><div style="font-size:.8rem;color:var(--muted)">Semestre ${gr.semestre} · ${esc(gr.turno)} · Profesor: ${esc(gr.profesor_nombre || 'Por asignar')}</div></div>`).join('')
+            : '<div class="card empty-state">Aún no estás matriculado en un grupo específico.</div>';
+        } catch (err) {
+          toast(err.message, 'err');
+        }
+      }
+
+      window.enviar = async (tareaId) => {
+        const enlace_url = document.getElementById(`url-${tareaId}`).value.trim();
+        const comentario = document.getElementById(`com-${tareaId}`).value.trim();
+        try { await API.entregas.submit({ tarea_id: tareaId, enlace_url, comentario }); toast('¡Entrega enviada correctamente!'); refreshAll(); }
+        catch (e) { toast(e.message, 'err'); }
+      };
+
+      document.getElementById('form-pass').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(e.target));
+        try { await API.changePassword(fd.currentPassword, fd.newPassword); e.target.reset(); toast('Contraseña actualizada'); }
+        catch (err) { toast(err.message, 'err'); }
+      });
+
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>

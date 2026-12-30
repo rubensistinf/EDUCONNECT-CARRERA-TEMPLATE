@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Libre — EduConnectRubén</title>
+  <link rel="manifest" href="instalar/manifest.json">
+  <meta name="theme-color" content="#1A56C4">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Escudo EduConnectRubén" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">EduConnect<span>Rubén</span></span>
+          <span class="brand-sub"><span data-carrera-numero>02</span> · <span data-carrera-codigo>SIS</span> · Acceso Libre</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-pill">🏠 Inicio</a>
+        <a href="public.html" class="nav-pill active">📘 Acceso Libre</a>
+        <a href="tercer_grupo.html" class="nav-pill">🎬 Multimedia</a>
+        <a href="login.html" class="nav-pill">🎓 Aula Virtual</a>
+        <a href="#" data-portal-link class="nav-pill portal">← Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="section-head" style="margin-top:.4rem">
+      <div>
+        <span class="badge badge-area" data-area-label>Área</span>
+        <h1 style="font-size:clamp(1.45rem,3vw,2.1rem);margin-top:.45rem"><span data-carrera-emoji>📘</span> <span data-carrera-nombre>Carrera Oficial</span></h1>
+        <p>Plan completo de <strong>4 semestres, 20 módulos y 80 temas</strong> con acceso directo a Google Drive y Malla Oficial.</p>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <a href="#" data-malla-link target="_blank" rel="noopener" class="btn btn-gold btn-sm">📄 Malla Oficial PDF</a>
+        <a href="#" data-drive-link target="_blank" rel="noopener" class="btn btn-ghost btn-sm">📂 Carpeta General Drive</a>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
+      <div style="flex:1 1 260px">
+        <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem">
+          <span>Avance de libros Estándar v22.2: <strong id="stat-comp">0/20</strong></span>
+          <strong id="stat-pct" style="color:var(--gold)">0%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-bar" style="width:0%"></div></div>
+      </div>
+      <div class="color-legend">
+        <span class="color-chip"><span class="color-dot" style="background:#C62828"></span>M1 Rojo</span>
+        <span class="color-chip"><span class="color-dot" style="background:#B7790A"></span>M2 Amarillo</span>
+        <span class="color-chip"><span class="color-dot" style="background:#1E8449"></span>M3 Verde</span>
+        <span class="color-chip"><span class="color-dot" style="background:#1A56C4"></span>M4 Azul</span>
+        <span class="color-chip"><span class="color-dot" style="background:#6D28D9"></span>M5 Violeta</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-ico">🔍</span>
+        <input type="search" id="search-input" placeholder="Buscar módulo, tema o color...">
+      </div>
+      <div class="filter-pills">
+        <button type="button" class="filter-btn active" data-sem-filter="all">Todos (20)</button>
+        <button type="button" class="filter-btn" data-sem-filter="1">S1 Básico</button>
+        <button type="button" class="filter-btn" data-sem-filter="2">S2 Auxiliar</button>
+        <button type="button" class="filter-btn" data-sem-filter="3">S3 Medio I</button>
+        <button type="button" class="filter-btn" data-sem-filter="4">S4 Medio II</button>
+      </div>
+    </div>
+
+    <div id="semesters-container"><div class="card empty-state">Cargando módulos oficiales...</div></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Academia Educativa «EduConnectRubén» · Educación 100% Gratuita</span>
+      <a href="login.html">🎓 ¿Eres estudiante? Ingresa al Aula Virtual →</a>
+    </div>
+  </footer>
+
+  <script src="js/carrera-ui.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

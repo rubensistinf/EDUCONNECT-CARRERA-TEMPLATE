@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explicación Multimedia — EduConnectRubén</title>
+  <link rel="manifest" href="instalar/manifest.json">
+  <meta name="theme-color" content="#1A56C4">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Escudo EduConnectRubén" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">EduConnect<span>Rubén</span></span>
+          <span class="brand-sub"><span data-carrera-numero>02</span> · <span data-carrera-codigo>SIS</span> · Explicación Multimedia</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-pill">🏠 Inicio</a>
+        <a href="public.html" class="nav-pill">📘 Acceso Libre</a>
+        <a href="tercer_grupo.html" class="nav-pill active">🎬 Multimedia</a>
+        <a href="login.html" class="nav-pill">🎓 Aula Virtual</a>
+        <a href="#" data-portal-link class="nav-pill portal">← Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="section-head" style="margin-top:.4rem">
+      <div>
+        <span class="badge badge-gold" id="db-source-badge">● Cargando recursos...</span>
+        <h1 style="font-size:clamp(1.45rem,3vw,2.1rem);margin-top:.45rem">🎬 Explicación Multimedia · <span data-carrera-codigo>SIS</span></h1>
+        <p>Videos, audios de 20–30 min, guías PDF y enlaces a <strong>PROMPTS-NOTEBOOK-LM</strong> para cada uno de los 20 módulos de <strong data-carrera-nombre>esta carrera</strong>.</p>
+      </div>
+      <a href="#" data-prompts-link target="_blank" rel="noopener" class="btn btn-gold btn-sm">🤖 Abrir PROMPTS-NOTEBOOK-LM ↗</a>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-ico">🔍</span>
+        <input type="search" id="media-search" placeholder="Filtrar módulo o recurso multimedia...">
+      </div>
+      <div class="filter-pills">
+        <button type="button" class="filter-btn active" data-sem-filter="all">Todos (20)</button>
+        <button type="button" class="filter-btn" data-sem-filter="1">S1</button>
+        <button type="button" class="filter-btn" data-sem-filter="2">S2</button>
+        <button type="button" class="filter-btn" data-sem-filter="3">S3</button>
+        <button type="button" class="filter-btn" data-sem-filter="4">S4</button>
+      </div>
+    </div>
+
+    <div id="media-container"><div class="card empty-state">Cargando biblioteca multimedia...</div></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Los docentes y administradores pueden añadir videos, audios y enlaces desde su panel.</span>
+      <a href="login.html">🎓 Ingresar al Panel Docente / Admin →</a>
+    </div>
+  </footer>
+
+  <script src="js/carrera-ui.js"></script>
+  <script src="js/multimedia.js"></script>
+</body>
+</html>

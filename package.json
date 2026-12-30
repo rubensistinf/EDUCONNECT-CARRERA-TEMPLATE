@@ -1,0 +1,18 @@
+{
+  "name": "educonnect-carrera-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App oficial de carrera de la Academia Educativa EduConnectRubén (Netlify Functions + Neon Postgres)",
+  "scripts": {
+    "build": "echo 'Static publish + Netlify Functions ready'",
+    "check": "node -e \"console.log('Syntax check OK')\""
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "0.10.4",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

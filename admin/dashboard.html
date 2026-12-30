@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrador — EduConnectRubén</title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand">
+        <img src="../images/logo.png" alt="Escudo EduConnectRubén" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">Panel <span>Administrador</span></span>
+          <span class="brand-sub"><span data-carrera-numero>02</span> · <span data-carrera-codigo>SIS</span> · <span id="user-badge">Cargando...</span></span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="../public.html" class="nav-pill">📘 Temario</a>
+        <a href="../tercer_grupo.html" class="nav-pill">🎬 Multimedia</a>
+        <a href="#" data-portal-link class="nav-pill portal">← Portal</a>
+        <button type="button" class="nav-pill" onclick="API.logout(true)">🚪 Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card"><strong id="k-est">—</strong><span>Estudiantes activos</span></div>
+      <div class="kpi-card"><strong id="k-prof">—</strong><span>Profesores activos</span></div>
+      <div class="kpi-card"><strong id="k-gru">—</strong><span>Grupos</span></div>
+      <div class="kpi-card"><strong id="k-tar">—</strong><span>Tareas</span></div>
+      <div class="kpi-card"><strong id="k-ent">—</strong><span>Entregas</span></div>
+      <div class="kpi-card"><strong id="k-rec">—</strong><span>Recursos multimedia</span></div>
+    </div>
+
+    <div class="dash-tabs" role="tablist">
+      <button type="button" class="dash-tab active" data-tab="usuarios">👥 Usuarios</button>
+      <button type="button" class="dash-tab" data-tab="grupos">🏫 Grupos y Matrícula</button>
+      <button type="button" class="dash-tab" data-tab="recursos">🎬 Multimedia</button>
+      <button type="button" class="dash-tab" data-tab="avisos">📢 Avisos</button>
+      <button type="button" class="dash-tab" data-tab="cuenta">⚙️ Mi Cuenta</button>
+    </div>
+
+    <!-- USUARIOS -->
+    <section class="dash-panel active" id="tab-usuarios">
+      <div class="card" style="margin-bottom:1.1rem">
+        <h3 style="margin-bottom:.85rem">➕ Crear nuevo usuario</h3>
+        <form id="form-user">
+          <div class="form-row">
+            <div class="form-group"><label>Nombre *</label><input class="form-control" name="nombre" required></div>
+            <div class="form-group"><label>Apellido</label><input class="form-control" name="apellido"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Correo *</label><input type="email" class="form-control" name="email" required></div>
+            <div class="form-group"><label>Contraseña temporal (mín. 6) *</label><input type="password" class="form-control" name="password" minlength="6" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Rol *</label>
+              <select class="form-control" name="rol">
+                <option value="estudiante">Estudiante</option>
+                <option value="profesor">Profesor</option>
+                <option value="administrador">Administrador</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Nivel / Semestre</label>
+              <input class="form-control" name="nivel_asignado" value="Semestre 1 — Básico">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold btn-sm">Guardar Usuario</button>
+        </form>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Nivel</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="users-tbody"><tr><td colspan="6" class="empty-state">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GRUPOS -->
+    <section class="dash-panel" id="tab-grupos">
+      <div class="info-grid" style="margin-bottom:1.1rem">
+        <div class="card">
+          <h3 style="margin-bottom:.85rem">➕ Crear grupo</h3>
+          <form id="form-grupo">
+            <div class="form-group"><label>Nombre del grupo *</label><input class="form-control" name="nombre" placeholder="Ej. Cohorte 2027 - Mañana" required></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Semestre</label>
+                <select class="form-control" name="semestre">
+                  <option value="1">Semestre 1 (Básico)</option>
+                  <option value="2">Semestre 2 (Auxiliar)</option>
+                  <option value="3">Semestre 3 (Medio I)</option>
+                  <option value="4">Semestre 4 (Medio II)</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Turno</label><input class="form-control" name="turno" value="Virtual / Flexible"></div>
+            </div>
+            <div class="form-group"><label>Profesor asignado</label><select class="form-control" name="profesor_id" id="sel-prof"><option value="">Sin asignar</option></select></div>
+            <button type="submit" class="btn btn-primary btn-sm">Crear Grupo</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:.85rem">🎓 Matricular estudiante</h3>
+          <form id="form-matricular">
+            <div class="form-group"><label>Grupo</label><select class="form-control" name="grupo_id" id="sel-mat-grupo" required></select></div>
+            <div class="form-group"><label>Estudiante</label><select class="form-control" name="estudiante_id" id="sel-mat-est" required></select></div>
+            <button type="submit" class="btn btn-gold btn-sm">Matricular</button>
+          </form>
+        </div>
+      </div>
+      <div class="item-list" id="grupos-list"></div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section class="dash-panel" id="tab-recursos">
+      <div class="card" style="margin-bottom:1.1rem">
+        <h3 style="margin-bottom:.85rem">➕ Publicar recurso multimedia (visible en Explicación Multimedia)</h3>
+        <form id="form-recurso">
+          <div class="form-row">
+            <div class="form-group"><label>Título *</label><input class="form-control" name="titulo" placeholder="Ej. Clase en video - Tema 1" required></div>
+            <div class="form-group">
+              <label>Tipo</label>
+              <select class="form-control" name="tipo">
+                <option value="video">🎥 Video (YouTube / Drive)</option>
+                <option value="audio">🎧 Audio (20–30 min)</option>
+                <option value="presentacion">📊 Presentación</option>
+                <option value="pdf">📄 PDF / Guía</option>
+                <option value="notebooklm">🤖 NotebookLM</option>
+                <option value="cuestionario">📝 Cuestionario</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Semestre (1-4)</label><input type="number" min="1" max="4" value="1" class="form-control" name="semestre" required></div>
+            <div class="form-group"><label>Módulo global (1-20)</label><input type="number" min="1" max="20" value="1" class="form-control" name="modulo_num" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>URL (https://...) *</label><input type="url" class="form-control" name="url" placeholder="https://..." required></div>
+            <div class="form-group"><label>Duración (opcional)</label><input class="form-control" name="duracion" placeholder="Ej. 28 min"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Publicar Recurso</button>
+        </form>
+      </div>
+      <div class="item-list" id="recursos-list"></div>
+    </section>
+
+    <!-- AVISOS -->
+    <section class="dash-panel" id="tab-avisos">
+      <div class="card" style="margin-bottom:1.1rem">
+        <h3 style="margin-bottom:.85rem">➕ Publicar aviso</h3>
+        <form id="form-aviso">
+          <div class="form-row">
+            <div class="form-group"><label>Título *</label><input class="form-control" name="titulo" required></div>
+            <div class="form-group">
+              <label>Prioridad</label>
+              <select class="form-control" name="prioridad">
+                <option value="normal">Normal</option>
+                <option value="importante">Importante</option>
+                <option value="urgente">Urgente</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Audiencia</label>
+            <select class="form-control" name="audiencia">
+              <option value="todos">Todos</option>
+              <option value="estudiantes">Solo estudiantes</option>
+              <option value="profesores">Solo profesores</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Mensaje *</label><textarea class="form-control" name="mensaje" required></textarea></div>
+          <button type="submit" class="btn btn-gold btn-sm">Publicar Aviso</button>
+        </form>
+      </div>
+      <div class="item-list" id="avisos-list"></div>
+    </section>
+
+    <!-- CUENTA -->
+    <section class="dash-panel" id="tab-cuenta">
+      <div class="card" style="max-width:500px">
+        <h3 style="margin-bottom:.85rem">🔒 Cambiar mi contraseña</h3>
+        <form id="form-pass">
+          <div class="form-group"><label>Contraseña actual</label><input type="password" class="form-control" name="currentPassword" required></div>
+          <div class="form-group"><label>Nueva contraseña (mín. 6)</label><input type="password" class="form-control" name="newPassword" minlength="6" required></div>
+          <button type="submit" class="btn btn-primary btn-sm">Actualizar Contraseña</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/carrera-ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (async () => {
+      const { loadCarrera, esc, toast, fmtDate } = window.CarreraUI;
+      try { await loadCarrera(true); } catch {}
+      const me = await API.requireRole(['administrador']);
+      if (!me) return;
+      document.getElementById('user-badge').textContent = `${me.nombre} (Admin)`;
+
+      document.querySelectorAll('.dash-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dash-tab').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+        });
+      });
+
+      let allUsers = [];
+      let allGrupos = [];
+
+      async function refreshAll() {
+        try {
+          const [r, u, g, rec, av] = await Promise.all([
+            API.resumen(),
+            API.users.list(),
+            API.grupos.list(),
+            API.recursos.list(),
+            API.avisos.list()
+          ]);
+          document.getElementById('k-est').textContent = r.estudiantes;
+          document.getElementById('k-prof').textContent = r.profesores;
+          document.getElementById('k-gru').textContent = r.grupos;
+          document.getElementById('k-tar').textContent = r.tareas;
+          document.getElementById('k-ent').textContent = r.entregas;
+          document.getElementById('k-rec').textContent = r.recursos;
+
+          allUsers = u.users || [];
+          allGrupos = g.grupos || [];
+
+          document.getElementById('users-tbody').innerHTML = allUsers.length
+            ? allUsers.map(x => `
+                <tr>
+                  <td><strong>${esc(x.nombre)} ${esc(x.apellido)}</strong></td>
+                  <td>${esc(x.email)}</td>
+                  <td><span class="badge ${x.rol==='administrador'?'badge-gold':x.rol==='profesor'?'badge-area':''}">${esc(x.rol)}</span></td>
+                  <td>${esc(x.nivel_asignado)}</td>
+                  <td><span class="badge ${x.estado==='activo'?'badge-ok':'badge-danger'}">${esc(x.estado)}</span></td>
+                  <td style="display:flex;gap:.35rem;flex-wrap:wrap">
+                    <button class="btn btn-ghost btn-sm" onclick="toggleEstado(${x.id}, '${x.estado==='activo'?'inactivo':'activo'}')">${x.estado==='activo'?'Desactivar':'Activar'}</button>
+                    ${x.id !== me.id ? `<button class="btn btn-danger btn-sm" onclick="delUser(${x.id})">Eliminar</button>` : ''}
+                  </td>
+                </tr>
+              `).join('')
+            : '<tr><td colspan="6" class="empty-state">No hay usuarios registrados.</td></tr>';
+
+          const profs = allUsers.filter(x => x.rol === 'profesor');
+          const ests = allUsers.filter(x => x.rol === 'estudiante');
+          document.getElementById('sel-prof').innerHTML = '<option value="">Sin asignar</option>' +
+            profs.map(p => `<option value="${p.id}">${esc(p.nombre)} ${esc(p.apellido)}</option>`).join('');
+          document.getElementById('sel-mat-grupo').innerHTML = allGrupos.length
+            ? allGrupos.map(gr => `<option value="${gr.id}">S${gr.semestre} · ${esc(gr.nombre)}</option>`).join('')
+            : '<option value="">Crea un grupo primero</option>';
+          document.getElementById('sel-mat-est').innerHTML = ests.length
+            ? ests.map(es => `<option value="${es.id}">${esc(es.nombre)} ${esc(es.apellido)} (${esc(es.email)})</option>`).join('')
+            : '<option value="">Crea un estudiante primero</option>';
+
+          document.getElementById('grupos-list').innerHTML = allGrupos.length
+            ? allGrupos.map(gr => `
+                <div class="list-card">
+                  <div class="list-card-head">
+                    <div>
+                      <strong>${esc(gr.nombre)}</strong>
+                      <div style="font-size:.8rem;color:var(--muted)">Semestre ${gr.semestre} · ${esc(gr.turno)} · Profesor: ${esc(gr.profesor_nombre || 'Sin asignar')} · ${gr.total_estudiantes} estudiante(s)</div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="delGrupo(${gr.id})">Eliminar</button>
+                  </div>
+                </div>
+              `).join('')
+            : '<div class="card empty-state">Aún no hay grupos creados.</div>';
+
+          const recs = rec.recursos || [];
+          document.getElementById('recursos-list').innerHTML = recs.length
+            ? recs.map(rc => `
+                <div class="list-card">
+                  <div class="list-card-head">
+                    <div>
+                      <strong>${esc(rc.titulo)}</strong> <span class="badge badge-area">S${rc.semestre} · M${rc.modulo_num} · ${esc(rc.tipo)}</span>
+                      <div style="font-size:.78rem;color:var(--muted)"><a href="${esc(rc.url)}" target="_blank" rel="noopener" style="color:var(--gold)">${esc(rc.url)}</a> ${rc.duracion ? `· ${esc(rc.duracion)}` : ''}</div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="delRecurso(${rc.id})">Eliminar</button>
+                  </div>
+                </div>
+              `).join('')
+            : '<div class="card empty-state">Aún no hay recursos multimedia adicionales en Neon.</div>';
+
+          const avs = av.avisos || [];
+          document.getElementById('avisos-list').innerHTML = avs.length
+            ? avs.map(a => `
+                <div class="list-card">
+                  <div class="list-card-head">
+                    <div>
+                      <strong>${esc(a.titulo)}</strong> <span class="badge ${a.prioridad==='urgente'?'badge-danger':a.prioridad==='importante'?'badge-warn':''}">${esc(a.prioridad)}</span> <span class="badge">${esc(a.audiencia)}</span>
+                      <p style="font-size:.85rem;color:#cbd5e1;margin-top:.3rem">${esc(a.mensaje)}</p>
+                      <small style="color:var(--muted)">${fmtDate(a.created_at)}</small>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="delAviso(${a.id})">Eliminar</button>
+                  </div>
+                </div>
+              `).join('')
+            : '<div class="card empty-state">Aún no hay avisos publicados.</div>';
+        } catch (err) {
+          toast(err.message, 'err');
+        }
+      }
+
+      window.toggleEstado = async (id, estado) => {
+        try { await API.users.update(id, { estado }); toast('Estado actualizado'); refreshAll(); }
+        catch (e) { toast(e.message, 'err'); }
+      };
+      window.delUser = async (id) => {
+        if (!confirm('¿Eliminar este usuario y sus datos?')) return;
+        try { await API.users.remove(id); toast('Usuario eliminado'); refreshAll(); }
+        catch (e) { toast(e.message, 'err'); }
+      };
+      window.delGrupo = async (id) => {
+        if (!confirm('¿Eliminar este grupo?')) return;
+        try { await API.grupos.remove(id); toast('Grupo eliminado'); refreshAll(); }
+        catch (e) { toast(e.message, 'err'); }
+      };
+      window.delRecurso = async (id) => {
+        try { await API.recursos.remove(id); toast('Recurso eliminado'); refreshAll(); }
+        catch (e) { toast(e.message, 'err'); }
+      };
+      window.delAviso = async (id) => {
+        try { await API.avisos.remove(id); toast('Aviso eliminado'); refreshAll(); }
+        catch (e) { toast(e.message, 'err'); }
+      };
+
+      document.getElementById('form-user').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(e.target));
+        try { await API.users.create(fd); e.target.reset(); toast('Usuario creado'); refreshAll(); }
+        catch (err) { toast(err.message, 'err'); }
+      });
+      document.getElementById('form-grupo').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(e.target));
+        try { await API.grupos.create(fd); e.target.reset(); toast('Grupo creado'); refreshAll(); }
+        catch (err) { toast(err.message, 'err'); }
+      });
+      document.getElementById('form-matricular').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(e.target));
+        if (!fd.grupo_id || !fd.estudiante_id) return;
+        try { await API.grupos.matricular(fd.grupo_id, fd.estudiante_id); toast('Estudiante matriculado'); refreshAll(); }
+        catch (err) { toast(err.message, 'err'); }
+      });
+      document.getElementById('form-recurso').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(e.target));
+        try { await API.recursos.create(fd); e.target.reset(); toast('Recurso multimedia publicado'); refreshAll(); }
+        catch (err) { toast(err.message, 'err'); }
+      });
+      document.getElementById('form-aviso').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(e.target));
+        try { await API.avisos.create(fd); e.target.reset(); toast('Aviso publicado'); refreshAll(); }
+        catch (err) { toast(err.message, 'err'); }
+      });
+      document.getElementById('form-pass').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = Object.fromEntries(new FormData(e.target));
+        try { await API.changePassword(fd.currentPassword, fd.newPassword); e.target.reset(); toast('Contraseña actualizada'); }
+        catch (err) { toast(err.message, 'err'); }
+      });
+
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>
